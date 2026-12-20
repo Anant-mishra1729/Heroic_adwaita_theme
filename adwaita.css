@@ -1,0 +1,163 @@
+/*
+ * Adwaita-style dark theme for Heroic
+ * Save as adwaita.css, the filename sets the body class.
+ */
+
+body.adwaita {
+    /*
+   * Change --adw-accent to change the accent color.
+   * GNOME accents:
+   *   blue   #3584e4   teal   #2190a4   green  #3a944a
+   *   yellow #c88800   orange #ed5b00   red    #e62d42
+   *   pink   #d56199   purple #9141ac   slate  #6f8396
+   */
+    --adw-accent: #3a944a;
+    --adw-accent-hover: color-mix(in srgb, var(--adw-accent) 82%, white);
+
+    --adw-window: #1d1d20;
+    --adw-surface: #353535;
+    --adw-button: #2d2d2d;
+    --adw-ring-color: #1b1b1b;
+    --adw-ring: 0 0 0 1px var(--adw-ring-color);
+    --adw-radius: 6px;
+    --adw-radius-card: 12px;
+
+    --accent: var(--adw-accent);
+    --accent-overlay: var(--adw-accent-hover);
+    --ink-on-accent: #ffffff;
+
+    /* backgrounds */
+    --background: var(--adw-window);
+    --background-darker: var(--adw-window);
+    --background-lighter: var(--adw-surface);
+    --body-background: var(--adw-window);
+    --current-background: var(--adw-window);
+    --gradient-body-background: var(--adw-window);
+    --input-background: var(--adw-surface);
+    --modal-background: var(--adw-window);
+    --modal-border: var(--adw-ring-color);
+    --search-bar-background: var(--adw-surface);
+    --search-bar-border: var(--adw-ring-color);
+    --icons-background: var(--adw-surface);
+    --divider: var(--adw-ring-color);
+
+    /* sidebar */
+    --navbar-background: var(--adw-surface);
+    --navbar-active-background: var(--adw-accent);
+    --navbar-accent: var(--on-nav);
+    --navbar-active: #ffffff;
+
+    /* buttons and status */
+    --primary: var(--adw-accent);
+    --primary-hover: var(--adw-accent-hover);
+    --primary-button: var(--adw-accent);
+    --secondary-button: var(--adw-button);
+    --success: var(--adw-accent);
+    --success-hover: var(--adw-accent-hover);
+    --success-button: var(--adw-accent);
+    --danger: #e01b24;
+    --text-title: var(--adw-accent);
+
+    /* icon hover */
+    --action-icon-hover: var(--adw-accent);
+    --action-icon-active: var(--adw-accent-hover);
+
+    /* on screen keyboard */
+    --osk-background: var(--adw-window);
+    --osk-button-background: var(--adw-surface);
+    --osk-button-border: var(--adw-ring-color);
+}
+
+body.adwaita .Field>input,
+body.adwaita select,
+body.adwaita .SearchBar,
+body.adwaita .FormControl,
+body.adwaita .svg-button {
+    border-radius: var(--adw-radius);
+    box-shadow: var(--adw-ring);
+}
+
+body.adwaita .gameCard,
+body.adwaita .progressHeader,
+body.adwaita .dmItemList {
+    border-radius: var(--adw-radius-card);
+    box-shadow: var(--adw-ring);
+}
+
+body.adwaita .Sidebar {
+    box-shadow: 1px 0 0 0 var(--adw-ring-color);
+}
+
+body.adwaita .dmItemList {
+    border: none;
+}
+
+/* download list rows, separator drawn on the top edge */
+body.adwaita .downloadManagerListItem {
+    border-top: none;
+    box-shadow: 0 -1px 0 0 var(--adw-ring-color);
+}
+
+/* buttons, :not(.submenu) keeps dropdown items plain */
+body.adwaita *:not(.submenu)>.button,
+body.adwaita .sideloadGameButton,
+body.adwaita .titleWrapper .svg-button,
+body.adwaita .game-actions,
+body.adwaita .Button--secondary {
+    background: var(--adw-button);
+    color: #ffffff;
+    border-radius: var(--adw-radius);
+    box-shadow: var(--adw-ring);
+}
+
+body.adwaita *:not(.submenu)>.button:hover,
+body.adwaita .sideloadGameButton:hover,
+body.adwaita .titleWrapper .svg-button:hover,
+body.adwaita .game-actions:hover,
+body.adwaita .Button--secondary:hover:not(:disabled),
+body.adwaita .FormControl__button:hover,
+body.adwaita .FormControl__button.active {
+    background: var(--adw-surface);
+}
+
+body.adwaita .FormControl .FormControl__button:first-child {
+    border-radius: var(--adw-radius) 0 0 var(--adw-radius);
+}
+
+body.adwaita .FormControl .FormControl__button:last-child {
+    border-radius: 0 var(--adw-radius) var(--adw-radius) 0;
+}
+
+body.adwaita :focus-visible {
+    outline: 2px solid var(--adw-accent);
+    outline-offset: 2px;
+}
+
+/* install button: accent pill */
+body.adwaita .svg-button.downIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    background: var(--adw-accent);
+    box-shadow: none;
+    border-radius: 9999px;
+}
+
+body.adwaita .svg-button.downIcon:hover {
+    background: var(--adw-accent-hover);
+}
+
+/* hiding heroic download icon drawing official Adwaita_document-save-symbolic.svg */
+body.adwaita .svg-button.downIcon svg {
+    display: none;
+}
+
+/* adwaita-style download icon, white via mask */
+body.adwaita .svg-button.downIcon::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m8 0c-.55 0-1 .45-1 1v8.586L5.707 8.293a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l3-3a1 1 0 0 0-1.414-1.414L9 9.586V1c0-.55-.45-1-1-1zM1 14v2h14v-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
