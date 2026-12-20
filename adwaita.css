@@ -4,240 +4,304 @@
  */
 
 body.adwaita {
-    /*
+  /*
    * Change --adw-accent to change the accent color.
    * GNOME accents:
    *   blue   #3584e4   teal   #2190a4   green  #3a944a
    *   yellow #c88800   orange #ed5b00   red    #e62d42
    *   pink   #d56199   purple #9141ac   slate  #6f8396
    */
-    --adw-accent: #3a944a;
-    --adw-accent-hover: color-mix(in srgb, var(--adw-accent) 82%, white);
+  --adw-accent: #3a944a;
+  --adw-accent-hover: color-mix(in srgb, var(--adw-accent) 82%, white);
 
-    --adw-window: #1d1d20;
-    --adw-surface: #353535;
-    --adw-button: #2d2d2d;
-    --adw-ring-color: #1b1b1b;
-    --adw-ring: 0 0 0 1px var(--adw-ring-color);
-    --adw-radius: 6px;
-    --adw-radius-card: 12px;
+  --adw-window: #1d1d20;
+  --adw-surface: #353535;
+  --adw-button: #2d2d2d;
+  --adw-ring-color: #1b1b1b;
+  --adw-ring: 0 0 0 1px var(--adw-ring-color);
+  --adw-radius: 6px;
+  --adw-radius-card: 12px;
 
-    --accent: var(--adw-accent);
-    --accent-overlay: var(--adw-accent-hover);
-    --ink-on-accent: #ffffff;
+  --accent: var(--adw-accent);
+  --accent-overlay: var(--adw-accent-hover);
+  --ink-on-accent: #ffffff;
 
-    /* backgrounds */
-    --background: var(--adw-window);
-    --background-darker: var(--adw-window);
-    --background-lighter: var(--adw-surface);
-    --body-background: var(--adw-window);
-    --current-background: var(--adw-window);
-    --gradient-body-background: var(--adw-window);
-    --input-background: var(--adw-surface);
-    --modal-background: var(--adw-window);
-    --modal-border: var(--adw-ring-color);
-    --search-bar-background: var(--adw-surface);
-    --search-bar-border: var(--adw-ring-color);
-    --icons-background: var(--adw-surface);
-    --divider: var(--adw-ring-color);
+  /* backgrounds */
+  --background: var(--adw-window);
+  --background-darker: var(--adw-window);
+  --background-lighter: var(--adw-surface);
+  --body-background: var(--adw-window);
+  --current-background: var(--adw-window);
+  --gradient-body-background: var(--adw-window);
+  --input-background: var(--adw-surface);
+  --modal-background: var(--adw-window);
+  --modal-border: var(--adw-ring-color);
+  --search-bar-background: var(--adw-surface);
+  --search-bar-border: var(--adw-ring-color);
+  --icons-background: var(--adw-surface);
+  --divider: var(--adw-ring-color);
 
-    /* sidebar */
-    --navbar-background: var(--adw-surface);
-    --navbar-active-background: var(--adw-accent);
-    --navbar-accent: var(--on-nav);
-    --navbar-active: #ffffff;
+  /* sidebar */
+  --navbar-background: var(--adw-surface);
+  --navbar-active-background: var(--adw-accent);
+  --navbar-accent: var(--on-nav);
+  --navbar-active: #ffffff;
 
-    /* buttons and status */
-    --primary: var(--adw-accent);
-    --primary-hover: var(--adw-accent-hover);
-    --primary-button: var(--adw-accent);
-    --secondary-button: var(--adw-button);
-    --success: var(--adw-accent);
-    --success-hover: var(--adw-accent-hover);
-    --success-button: var(--adw-accent);
-    --danger: #e01b24;
-    --text-title: var(--adw-accent);
+  /* buttons and status */
+  --primary: var(--adw-accent);
+  --primary-hover: var(--adw-accent-hover);
+  --primary-button: var(--adw-accent);
+  --secondary-button: var(--adw-button);
+  --success: var(--adw-accent);
+  --success-hover: var(--adw-accent-hover);
+  --success-button: var(--adw-accent);
+  --danger: #e01b24;
+  --text-title: var(--adw-accent);
 
-    /* icon hover */
-    --action-icon-hover: var(--adw-accent);
-    --action-icon-active: var(--adw-accent-hover);
+  /* icon hover */
+  --action-icon-hover: var(--adw-accent);
+  --action-icon-active: var(--adw-accent-hover);
 
-    /* on screen keyboard */
-    --osk-background: var(--adw-window);
-    --osk-button-background: var(--adw-surface);
-    --osk-button-border: var(--adw-ring-color);
+  /* on screen keyboard */
+  --osk-background: var(--adw-window);
+  --osk-button-background: var(--adw-surface);
+  --osk-button-border: var(--adw-ring-color);
 }
 
-body.adwaita .Field>input,
+/* Base controls */
+
+body.adwaita .Field > input,
 body.adwaita select,
-body.adwaita .SearchBar,
 body.adwaita .FormControl,
 body.adwaita .svg-button {
-    border-radius: var(--adw-radius);
-    box-shadow: var(--adw-ring);
+  border-radius: var(--adw-radius);
+  box-shadow: var(--adw-ring);
 }
 
 body.adwaita .gameCard,
 body.adwaita .progressHeader,
 body.adwaita .dmItemList {
-    border-radius: var(--adw-radius-card);
-    box-shadow: var(--adw-ring);
-}
-
-body.adwaita .Sidebar {
-    box-shadow: 1px 0 0 0 var(--adw-ring-color);
+  border-radius: var(--adw-radius-card);
+  box-shadow: var(--adw-ring);
 }
 
 body.adwaita .dmItemList {
-    border: none;
+  border: none;
 }
 
 /* download list rows, separator drawn on the top edge */
 body.adwaita .downloadManagerListItem {
-    border-top: none;
-    box-shadow: 0 -1px 0 0 var(--adw-ring-color);
+  border-top: none;
+  box-shadow: 0 -1px 0 0 var(--adw-ring-color);
 }
 
 /* buttons, :not(.submenu) keeps dropdown items plain */
-body.adwaita *:not(.submenu)>.button,
+body.adwaita *:not(.submenu) > .button,
 body.adwaita .sideloadGameButton,
 body.adwaita .titleWrapper .svg-button,
 body.adwaita .game-actions,
 body.adwaita .Button--secondary {
-    background: var(--adw-button);
-    color: #ffffff;
-    border-radius: var(--adw-radius);
-    box-shadow: var(--adw-ring);
+  background: var(--adw-button);
+  color: #ffffff;
+  border-radius: var(--adw-radius);
+  box-shadow: var(--adw-ring);
 }
 
-body.adwaita *:not(.submenu)>.button:hover,
+body.adwaita *:not(.submenu) > .button:hover,
 body.adwaita .sideloadGameButton:hover,
 body.adwaita .titleWrapper .svg-button:hover,
 body.adwaita .game-actions:hover,
 body.adwaita .Button--secondary:hover:not(:disabled),
 body.adwaita .FormControl__button:hover,
 body.adwaita .FormControl__button.active {
-    background: var(--adw-surface);
+  background: var(--adw-surface);
 }
 
+/* round only the outer corners so the filter group reads as one piece */
 body.adwaita .FormControl .FormControl__button:first-child {
-    border-radius: var(--adw-radius) 0 0 var(--adw-radius);
+  border-radius: var(--adw-radius) 0 0 var(--adw-radius);
 }
 
 body.adwaita .FormControl .FormControl__button:last-child {
-    border-radius: 0 var(--adw-radius) var(--adw-radius) 0;
+  border-radius: 0 var(--adw-radius) var(--adw-radius) 0;
 }
 
+/* keyboard and gamepad focus ring, mouse clicks don't trigger it */
 body.adwaita :focus-visible {
-    outline: 2px solid var(--adw-accent);
-    outline-offset: 2px;
+  outline: 2px solid var(--adw-accent);
+  outline-offset: 2px;
 }
 
-/* install button: accent pill */
+/* Install button */
+
 body.adwaita .svg-button.downIcon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 14px;
-    background: var(--adw-accent);
-    box-shadow: none;
-    border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  background: var(--adw-accent);
+  box-shadow: none;
+  border-radius: 9999px;
 }
 
 body.adwaita .svg-button.downIcon:hover {
-    background: var(--adw-accent-hover);
+  background: var(--adw-accent-hover);
 }
 
-/* hiding heroic download icon drawing official Adwaita_document-save-symbolic.svg */
+/* hide heroic's icon, we draw adwaita's document-save-symbolic below */
 body.adwaita .svg-button.downIcon svg {
-    display: none;
+  display: none;
 }
 
-/* adwaita-style download icon, white via mask */
 body.adwaita .svg-button.downIcon::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    background: #ffffff;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m8 0c-.55 0-1 .45-1 1v8.586L5.707 8.293a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l3-3a1 1 0 0 0-1.414-1.414L9 9.586V1c0-.55-.45-1-1-1zM1 14v2h14v-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m8 0c-.55 0-1 .45-1 1v8.586L5.707 8.293a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l3-3a1 1 0 0 0-1.414-1.414L9 9.586V1c0-.55-.45-1-1-1zM1 14v2h14v-2z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* -------------------- Window controls -------------------- */
+/* Window controls */
 
-/* keep window controls pinned to the top right */
+/* pinned to the top right so they don't move with the layout */
 body.adwaita [class*="windowControls"] {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    -webkit-app-region: no-drag;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  -webkit-app-region: no-drag;
 }
 
+/* hide heroic's own glyphs */
+body.adwaita [class*="windowControls"] button > * {
+  display: none;
+}
+
+/* round gray circle */
 body.adwaita [class*="windowControls"] button {
-    position: relative;
-    color: #ffffff;
-}
-
-/* Hide heroic's window controls */
-body.adwaita [class*="windowControls"] button>* {
-    display: none;
-}
-
-/* gnome style round gray background */
-body.adwaita [class*="windowControls"] button {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    box-shadow: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  box-shadow: none;
 }
 
 body.adwaita [class*="windowControls"] button:hover {
-    background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 body.adwaita [class*="windowControls"] button:active {
-    background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
-
-/* Minimize, Maximize, Close icons */
+/* icon drawn with a mask so it follows the text color */
 body.adwaita [class*="windowControls"] button::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 16px;
-    height: 16px;
-    background: currentColor;
-    mask: var(--wc-glyph) center / contain no-repeat;
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--wc-glyph) center / contain no-repeat;
 }
 
+/* order: minimize, maximize, close */
 body.adwaita [class*="windowControls"] button:nth-of-type(1) {
-    --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 10.0078h8v1.98828h-8z'/%3E%3C/svg%3E");
+  --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 10.0078h8v1.98828h-8z'/%3E%3C/svg%3E");
 }
 
 body.adwaita [class*="windowControls"] button:nth-of-type(2) {
-    --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.988281 3.992188v8.011718H12V3.992188zm2 2H10v4.011718H5.988281z'/%3E%3C/svg%3E");
+  --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.988281 3.992188v8.011718H12V3.992188zm2 2H10v4.011718H5.988281z'/%3E%3C/svg%3E");
 }
 
 body.adwaita [class*="windowControls"] button:nth-of-type(3) {
-    --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 4h1.03125c.253906.011719.511719.128906.6875.3125L8 6.59375l2.3125-2.28125c.265625-.230469.445312-.304688.6875-.3125h1v1c0 .285156-.035156.550781-.25.75L9.46875 8.03125l2.25 2.25c.1875.1875.28125.453125.28125.71875v1h-1c-.265625 0-.53125-.09375-.71875-.28125L8 9.4375l-2.28125 2.28125C5.53125 11.90625 5.265625 12 5 12H4v-1c0-.265625.09375-.53125.28125-.71875l2.28125-2.25L4.28125 5.75C4.070312 5.554688 3.976562 5.28125 4 5z'/%3E%3C/svg%3E");
+  --wc-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 4h1.03125c.253906.011719.511719.128906.6875.3125L8 6.59375l2.3125-2.28125c.265625-.230469.445312-.304688.6875-.3125h1v1c0 .285156-.035156.550781-.25.75L9.46875 8.03125l2.25 2.25c.1875.1875.28125.453125.28125.71875v1h-1c-.265625 0-.53125-.09375-.71875-.28125L8 9.4375l-2.28125 2.28125C5.53125 11.90625 5.265625 12 5 12H4v-1c0-.265625.09375-.53125.28125-.71875l2.28125-2.25L4.28125 5.75C4.070312 5.554688 3.976562 5.28125 4 5z'/%3E%3C/svg%3E");
 }
 
-/* filters + categories dropdowns */
+/*  Header and search */
+
+/* search fills the free space, filters stay on the right */
+body.adwaita .Header {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-right: 120px;
+}
+
+body.adwaita .Header__search {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+}
+
+body.adwaita .Header__search > div {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.adwaita .Header__filters {
+  flex: none !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.adwaita .SearchBar {
+  display: flex;
+  align-items: center;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 150ms ease;
+}
+
+/* accent ring on the whole bar while typing */
+body.adwaita .SearchBar:focus-within {
+  box-shadow: 0 0 0 2px var(--adw-accent);
+}
+
+/* input is flat, no square outline */
+body.adwaita .SearchBar .searchBarInput {
+  flex: 1;
+  min-width: 0;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+body.adwaita .SearchBar .searchBarInput::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+body.adwaita .SearchBar .searchButton {
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0 8px 0 14px !important;
+}
+
+/* Filters + Categories dropdowns */
+
 body.adwaita .dropdownContainer {
   position: relative;
 }
 
-/* button */
 body.adwaita .dropdownContainer .dropdownButton.selectStyle {
   display: inline-flex;
   align-items: center;
@@ -268,7 +332,7 @@ body.adwaita .dropdownContainer .dropdownButton.selectStyle::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m 3.292969 7.707031 l 4 4 c 0.390625 0.390625 1.023437 0.390625 1.414062 0 l 4 -4 c 0.390625 -0.390625 0.390625 -1.023437 0 -1.414062 s -1.023437 -0.390625 -1.414062 0 l -3.292969 3.292969 l -3.292969 -3.292969 c -0.390625 -0.390625 -1.023437 -0.390625 -1.414062 0 s -0.390625 1.023437 0 1.414062 z m 0 0' fill-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* popover: fixed width, centered under the button */
+/* popover: fixed width, centered right under the button */
 body.adwaita .dropdownContainer .dropdown {
   position: absolute;
   top: 100%;
@@ -287,7 +351,13 @@ body.adwaita .dropdownContainer .dropdown {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
-/* separators, full width */
+/* intro text in the categories panel */
+body.adwaita .dropdownContainer .dropdown > span {
+  display: block;
+  padding: 8px 8px 2px;
+}
+
+/* separators, edge to edge (12px = panel left + right padding) */
 body.adwaita .dropdownContainer .dropdown hr {
   width: calc(100% + 12px);
   max-width: none;
@@ -344,7 +414,7 @@ body.adwaita .dropdownContainer .dropdown .only:hover {
   color: #ffffff;
 }
 
-/* accent buttons (select all, manage categories, reset) */
+/* accent buttons (select all, reset) */
 body.adwaita .dropdownContainer .dropdown .button {
   display: block;
   width: fit-content;
@@ -362,7 +432,144 @@ body.adwaita .dropdownContainer .dropdown .button:hover {
   background: var(--adw-accent-hover);
 }
 
-/* reset stretches across the panel */
+/* manage categories: neutral instead of accent */
+body.adwaita .dropdownContainer .dropdown .button.is-secondary {
+  background: var(--adw-button);
+  box-shadow: var(--adw-ring);
+}
+
+body.adwaita .dropdownContainer .dropdown .button.is-secondary:hover {
+  background: var(--adw-surface);
+}
+
+/* reset and select all stretch across the panel */
 body.adwaita .dropdownContainer .dropdown button[type="reset"] {
   width: 100%;
+}
+
+/*  Sidebar  */
+
+body.adwaita .Sidebar {
+  padding: 12px;
+  background: #28282c;
+  box-shadow: 1px 0 0 0 var(--adw-ring-color);
+}
+
+body.adwaita .Sidebar .Sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  margin: 4px 0;
+  padding: 0 16px;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+body.adwaita .Sidebar .Sidebar__item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* selected row gets the accent */
+body.adwaita .Sidebar .Sidebar__item.active {
+  background: var(--adw-accent);
+  color: #ffffff;
+}
+
+body.adwaita .Sidebar .Sidebar__item.active:hover {
+  background: var(--adw-accent-hover);
+}
+
+/* submenu items: shorter and indented */
+body.adwaita .Sidebar .SidebarLinks__subItem {
+  width: auto;
+  min-height: 34px;
+  margin: 2px 4px 2px 16px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+
+body.adwaita .Sidebar .Sidebar__itemIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+body.adwaita .Sidebar .Sidebar__itemIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* separators become empty gaps */
+body.adwaita .Sidebar .divider {
+  height: 16px;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* version text and help button */
+body.adwaita .Sidebar .heroicVersion {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+body.adwaita .Sidebar .heroicVersion:hover {
+  color: var(--adw-accent);
+}
+
+body.adwaita .Sidebar .sidebar-tour-button {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 50%;
+}
+
+body.adwaita .Sidebar .sidebar-tour-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* logo, gradient follows the accent */
+body.adwaita .Sidebar .heroicIcon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 8px auto 12px;
+}
+
+body.adwaita .Sidebar .heroicIcon stop:first-child {
+  stop-color: var(--adw-accent-hover);
+}
+
+body.adwaita .Sidebar .heroicIcon stop:last-child {
+  stop-color: var(--adw-accent);
+}
+
+/*  Game grid  */
+
+body.adwaita .gameList {
+  gap: 40px !important;
+  padding: 30px !important;
+}
+
+body.adwaita .gameList .gameCard {
+  margin: 0 !important;
+}
+
+/*  Scrollbars  */
+
+/* hidden everywhere, scrolling still works */
+html:has(body.adwaita),
+body.adwaita,
+body.adwaita * {
+  scrollbar-width: none;
+}
+
+body.adwaita::-webkit-scrollbar,
+body.adwaita *::-webkit-scrollbar {
+  display: none;
 }
